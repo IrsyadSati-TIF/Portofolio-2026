@@ -1,0 +1,149 @@
+/* Custom styles & smooth animations for Portfolio */
+
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+/* Subtle engineering grid background */
+.tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(100, 116, 139, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 116, 139, 0.14) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at top center, black 35%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at top center, black 35%, transparent 80%);
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card hover elevation & subtle glow */
+.metric-card,
+.project-card {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.metric-card:hover,
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 14px 30px -12px rgba(16, 185, 129, 0.16);
+}
+
+/* Project category filter buttons */
+.filter-btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.65rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #475569;
+  background-color: rgba(255, 255, 255, 0.75);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.dark .filter-btn {
+  color: #cbd5e1;
+  border-color: rgba(51, 65, 85, 0.9);
+  background-color: rgba(15, 23, 42, 0.75);
+}
+
+.filter-btn:hover {
+  border-color: rgba(16, 185, 129, 0.6);
+  color: #10b981;
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  color: #020617;
+  border-color: transparent;
+  box-shadow: 0 6px 18px -6px rgba(16, 185, 129, 0.45);
+}
+
+/* Filter fade animation */
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.project-card.filter-animate {
+  animation: cardFadeIn 0.32s ease forwards;
+}
+
+/* Reusable tech & skill badges */
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.5rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  background-color: rgba(148, 163, 184, 0.14);
+  color: #334155;
+}
+
+.dark .tech-chip {
+  background-color: rgba(30, 41, 59, 0.95);
+  color: #cbd5e1;
+}
+
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background-color: rgba(248, 250, 252, 0.9);
+  color: #1e293b;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.dark .skill-badge {
+  border-color: rgba(51, 65, 85, 0.9);
+  background-color: rgba(2, 6, 23, 0.65);
+  color: #e2e8f0;
+}
+
+.skill-badge:hover {
+  border-color: rgba(6, 182, 212, 0.6);
+  color: #0891b2;
+}
+
+.dark .skill-badge:hover {
+  color: #22d3ee;
+}
+
+/* Respect reduced motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .project-card.filter-animate {
+    animation: none;
+  }
+}
